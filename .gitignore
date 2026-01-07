@@ -3,3 +3,4 @@ RAW/.DS_Store
 rsrc_windows_386.syso
 rsrc_windows_amd64.syso
 /winres
+.DS_Store

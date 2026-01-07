@@ -265,21 +265,6 @@ func (b *Board) isValidCheck(row, col, num int, boxData [][]int) bool {
 	}
 	boxCheck = boxCount == 1
 	
-	/*
-	DEBUG
-	if !rowCheck {
-		log.Println("Row Check Failed: ", rowCount)
-	}
-	
-	if !colCheck {
-		log.Println("Col Check Failed: ", colCount)
-	}
-	
-	if !boxCheck {
-		log.Println("Row Check Failed: ", boxCount)
-	}
-	*/
-	
 	return rowCheck && colCheck && boxCheck
 }
 
@@ -334,43 +319,3 @@ func (b *Board) recursiveRemove(row, col int, newData [][]int) bool {
 		return false
 	}
 }
-
-/*
-func (b *Board) rowCheck(row, num int) bool {
-	for _, data := range b.Data[row] {
-		if data == num {
-			log.Println("Row Inspect: ", data, num)
-			return false
-		}
-	}
-	
-	return true
-}
-
-func (b *Board) colCheck(col, num int) bool {
-	colData := b.getColumn(col)
-	
-	for _, data := range colData {
-		if data == num {
-			return false
-		}
-	}
-	
-	return true
-}
-
-func (b *Board) boxCheck(row, col, num int) bool {
-	rowStart := row - (row % 3)
-	colStart := col - (col % 3)
-	
-	for i := 0; i < 3; i++ {
-		for j := 0; j < 3; j++ {
-			if b.Data[rowStart + i][colStart + j] == num {
-				return false
-			}
-		}
-	}
-	
-	return true
-}
-*/
